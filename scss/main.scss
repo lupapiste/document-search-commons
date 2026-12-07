@@ -99,21 +99,12 @@ body {
 }
 
 .app-container {
-  position: relative;
-  margin-top: 62px;
-  min-height: 96vh;
-  padding-bottom: 260px;
-}
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--search-topbar-height);
+  min-height: calc(100vh - var(--search-topbar-height));
 
-.header-icon {
-  margin-right: 3px;
-}
-
-nav .nav-wrapper .header-menu {
-  margin-top: 2px;
-}
-
-nav .brand a img.onkalo-logo {
-  width: auto;
-  margin-left: 0;
+  > .container {
+    flex: 1 0 auto;
+  }
 }

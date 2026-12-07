@@ -105,7 +105,7 @@ body {
 .sticky {
   position: -webkit-sticky;
   position: sticky;
-  top: 60px;
+  top: var(--search-topbar-height);
   z-index: 1;
 
   &:after, &:before {
