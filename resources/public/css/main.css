@@ -9782,7 +9782,7 @@ div.review-done div {
 .search-topbar {
   --night-sky: #191147;
   --menu-stroke: #cdd1d4;
-  --menu-hover: #ecedef;
+  --menu-hover: #ebe6ef;
   position: fixed;
   inset: 0 0 auto;
   z-index: 2000;
@@ -9919,7 +9919,7 @@ div.review-done div {
   border-radius: 6px;
   background: #fff;
   color: var(--night-sky);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  box-shadow: 4px 4px 4px 4px rgba(59, 61, 63, 0.2509803922);
 }
 .search-topbar__menu ul {
   list-style: none;
@@ -9928,10 +9928,24 @@ div.review-done div {
 .search-topbar__menu li > * {
   gap: 12px;
   width: 100%;
+  min-height: 24px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 12px;
   overflow-wrap: anywhere;
 }
-.search-topbar__menu li > *:hover, .search-topbar__menu li > *[aria-current] {
+.search-topbar__menu li > *[aria-current] {
+  background-color: #ecedef;
+}
+.search-topbar__menu li > *:hover {
   background-color: var(--menu-hover);
+}
+@media (min-width: 640px) {
+  #header-apps-dropdown > .search-topbar__menu {
+    left: 0;
+    right: auto;
+  }
 }
 .search-topbar__menu-heading {
   padding: 12px 16px;
@@ -9942,7 +9956,7 @@ div.review-done div {
 }
 .search-topbar__menu-subtitle {
   margin-top: 2px;
-  color: #646a70;
+  color: #3b3d3f;
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
