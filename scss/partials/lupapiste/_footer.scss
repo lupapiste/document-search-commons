@@ -12,12 +12,10 @@ footer {
   }
   margin-top: $marginL*3;
   padding-top: $marginL;
-  position: absolute;
   clear:both;
   color: $footer-txt;
   background-color: $footer-bg;
   height: auto;
-  bottom: 0;
   width: 100%;
 
   .informations {
@@ -85,18 +83,6 @@ footer {
 
   p {
     color: $footer-txt;
-  }
-}
-
-@media (max-width:991px) {
-  body {
-    padding-bottom: $footer-mid-padding !important; // from _base.scss
-  }
-}
-
-@media (max-width:383px) {
-  body {
-    padding-bottom: $footer-max-padding !important; // from _base.scss
   }
 }
 

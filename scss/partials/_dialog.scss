@@ -12,12 +12,16 @@
   z-index: 2003;
 
   .dialog {
+    --dialog-top: clamp(24px, 25vh, 200px);
     width: 480px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - var(--dialog-top) - 24px);
     min-height: 150px;
-    top: 200px;
+    top: var(--dialog-top);
     margin: auto;
     padding: 12px;
     position: relative;
+    overflow: auto;
     background-color: #ffffff;
 
     .dialog-header, .dialog-content {
@@ -25,7 +29,7 @@
     }
 
     .dialog-header {
-      padding: 2px 24;
+      padding: 2px 24px;
       border-bottom: 1px solid;
       p {
         margin: 0;
@@ -40,6 +44,14 @@
       margin: 12px 0;
       padding: 12px 0 0 0;
       overflow: auto;
+
+      .message .like-btn {
+        white-space: normal;
+      }
+
+      textarea {
+        max-width: 100%;
+      }
 
       .buttons {
         margin-top: 60px;

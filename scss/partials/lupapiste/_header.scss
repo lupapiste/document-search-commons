@@ -1,334 +1,252 @@
-$header-padding: 12px;
-$header-height: 60px;
-$language-bg: $navi-background;
-$link-color: resolve-color( "navi", "text", "enabled");
-$link-hover: resolve-color( "navi", "text", "hover");
-$link-active: resolve-color( "navi", "text", "active");
+@font-face {
+  font-family: "Mulish";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../fonts/mulish-variable.woff2") format("woff2");
+}
 
-@mixin header-padding {
-  padding: {
-    left: $header-padding;
-    right: $header-padding;
+:root {
+  --search-topbar-height: 59px;
+  scroll-padding-top: var(--search-topbar-height);
+
+  @media print {
+    --search-topbar-height: 0px;
   }
 }
 
-@mixin nav-link( $link: $link-color,
-                 $hover: $link-hover,
-                 $hover-bg: inherit,
-                 $active: $link-active ) {
-  a {
-    font-size: 16px;
-    vertical-align: middle;
-    white-space: nowrap;
-    position: relative;
-    display: inline-block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    // Reminder of order: link, visited, hover, active
-    &:link, &:visited {
-      color: $link;
-      text-decoration: none;
-      span {
-        color: $link;
-      }
-    }
-    &:focus {
-      @include colors-and-border( "navi", "focus");
-    }
-    &:hover, &:active {
-      background-color: $hover-bg;
-    }
-    &:hover {
-      color: $hover;
-      span {
-        color: $hover;
-      }
-    }
-    &:active {
-      color: $active;
-      span {
-        color: $active;
-      }
-    }
-    span {
-      vertical-align: middle;
-    }
-  }
-}
+.search-topbar {
+  --night-sky: #191147;
+  --menu-stroke: #cdd1d4;
+  --menu-hover: #ebe6ef;
 
-@mixin header-dropdown( $link: $link-color,
-                        $hover: $link-hover,
-                        $bg: inherit,
-                        $hover-bg: $language-bg ) {
-  display: inline-block;
-  > button.navi {
-    min-height:  $header-height;
-    max-height:  $header-height;
-    line-height: $header-height;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2000;
+  height: var(--search-topbar-height);
+  background: var(--night-sky);
+  color: #fff;
+  box-shadow: inset 0 -1px rgb(130 193 201 / 20%);
+  font-family: "Mulish", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
 
-    i {
-      line-height: $header-height;
-    }
-  }
-  > .header-dropdown-button {
-    display: inline-block;
-    @include header-padding;
-    padding-top: 1px;
-    padding-bottom: 1px;
-    height: $header-height;
-    line-height: $header-height;
-    color: $link;
-    text-decoration: none;
-
-    > span { vertical-align: middle; }
-
-    &:hover { color: $hover; }
-    &:focus { outline: none; }
-  }
-  &.active > .header-dropdown-button {
-    background-color: $hover-bg;
-    color: $hover;
-
-    &:hover { color: $link; }
+  :where(:not(i)) {
+    font-family: inherit;
   }
 
-  > ul {
-    display: none;
-    position: fixed;
-    padding: 0;
-    background-color: $navi-background;
-    border: 1px solid $navi-background;
-    list-style-type: none;
-
-    > li {
-      display: table;
-      width: 100%;
-      button, a.navi {
-        width: 100%;
-      }
-
-      &.spacer {
-        height: 1px;
-        background-color: $link;
-      }
-    }
-  }
-  &.active > ul {
-    z-index: 2;
-    display: block;
-  }
-}
-
-.usage-purpose-org-name {
-  display: block;
-  font-size: smaller;
-  color: resolve-color( "navi", "text", "enabled" );
-  max-width: 400px;
-}
-
-@mixin nav-row( $bg ) {
-  width: 100%;
-  background-color: $bg;
-  display: block;
-  clear: both;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.nav-wrapper {
-  width: 100%;
   @media print {
     display: none;
   }
-}
 
-.nav-box {
-  width: 100%;
-  // max-width: $application-max-width;
-  min-width: $application-min-width;
-  margin: 0 auto;
-  position: relative;
-  box-sizing: border-box;
-  padding: {
-    left: $marginM;
-    right: $marginM;
-  }
-  margin: {
-    left: auto;
-    right: auto;
-  }
-}
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 100%;
+    padding: 0 12px;
 
-.lupapiste-logo {
-  width: 164px;
-  height: 35px;
-  background: {
-    image: svg-url("lupapiste-logo", $white);
-    repeat: no-repeat;
-    size: contain;
-    position: left center;
-  }
-}
+    @media (min-width: 640px) {
+      padding: 0 24px;
+    }
 
-.julkipano-logo {
-  width: 164px;
-  background: {
-    // For some reason, svg-url approach does not work with this svg.
-    image: url("/lp-static/img/julkipano-logo.svg" );
-    repeat: no-repeat;
-    size: contain;
-    position: left center;
+    @media (min-width: 1024px) {
+      padding: 0 32px;
+    }
   }
-}
 
-
-.lupapiste-logo-no-text {
-  width: 40px;
-  height: 35px;
-  background: {
-    image: svg-url("lupapiste-logo-no-text", $white);
-    repeat: no-repeat;
-    size: contain;
-    position: left center;
+  &__logo {
+    flex: 0 1 175px;
+    min-width: 0;
+    height: 35px;
   }
-}
 
-nav {
-  position: fixed;
-  top: 0;
-  z-index: 2010;
-  box-sizing: border-box;
-  width: 100%;
-  .nav-top {
-    @include nav-row( $navi-background );
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    @media (min-width: 640px) {
+      gap: 12px;
+    }
   }
-  .brand {
+
+  &__dropdown {
     position: relative;
-    display: inline-block;
-    float: left;
-    a.logo {
-      float: left;
-      height: 35px;
-      margin: 12px;
-      &:focus {
-        outline-offset: 8px;
-        outline: 2px solid get-blue( 15 );
-      }
+  }
+
+  &__trigger,
+  &__menu li > * {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    max-height: none;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  &__trigger :first-child {
+    padding-right: 0;
+  }
+
+  &__trigger:hover,
+  &__trigger[aria-expanded="true"] {
+    background-color: rgb(255 255 255 / 10%);
+  }
+
+  &__trigger i,
+  &__menu i {
+    flex: none;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  &__apps-icon {
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle, currentColor 1.15px, transparent 1.5px) center / 5px 5px;
+  }
+
+  &__apps-label {
+    display: none;
+
+    @media (min-width: 640px) {
+      display: inline;
     }
   }
-  .header-menu {
-    display: inline-block;
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: var(--night-sky);
+
+    i {
+      font-size: 14px;
+    }
+  }
+
+  &__user-name {
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @media (min-width: 640px) {
+      max-width: 208px;
+    }
+  }
+
+  &__menu {
     position: absolute;
-    right: 20px;
+    top: calc(100% + 4px);
+    right: 0;
+    width: max-content;
+    min-width: max(180px, 100%);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - var(--search-topbar-height));
+    overflow: auto;
+    padding: 4px;
+    border: 1px solid var(--menu-stroke);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--night-sky);
+    box-shadow: 4px 4px 4px 4px #3b3d3f40;
 
-    .header-box {
-      @include nav-link;
-      @include header-padding;
-      display: inline-block;
-      height: $header-height;
-      a {
-        max-width: 300px;
-        outline: 0;
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li > * {
+      gap: 12px;
+      width: 100%;
+      min-height: 24px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 12px;
+      overflow-wrap: anywhere;
+
+      &[aria-current] {
+        background-color: #ecedef;
       }
-      a, span {
-        line-height: $header-height;
-      }
-    }
-  }
 
-  .header-dropdown { @include header-dropdown; }
-}
-
-nav.nav-flex {
-  @include nav-row( $navi-background );
-  display: flex;
-  .logo {
-    margin-top: 12px;
-    margin-bottom: 12px;
-  }
-}
-
-ul.user-dropdown {
-  top: 60px;
-  position: fixed;
-  right: 20px;
-}
-
-nav {
-  .julkipano-brand {
-    .header-box {
-      @include nav-link();
-    }
-    .brand a.logo.julkipano-logo.narrow-hide {
-      height: 56px;
-      margin: 2px 12px;
-    }
-    #header-user-menu {
-      display: inline-block;
-      position: absolute;
-      right: 0px;
-    }
-    .header-box, .julkipano-user {
-      font-size: 16px;
-      vertical-align: middle;
-      white-space: nowrap;
-      position: relative;
-      display: inline-block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 60px;
-      color: #fff;
-      margin-right: $marginL;
-      span {
-        vertical-align: middle;
+      &:hover {
+        background-color: var(--menu-hover);
       }
     }
   }
-}
 
-// The margins/paddings may seem arbitrary, but
-// they are due to rendering differences between
-// different browsers.
-$notification-bg: get-signal( "violet" );
-$notification-top: 62px;
-$notification-bottom: -62px;
-
-.nav-notification {
-  @include nav-row( $notification-bg );
-  padding: {
-    top: $header-padding;
-    bottom: $header-padding;
-  }
-  margin: {
-    top: $notification-top;
-    bottom: $notification-bottom;
-  }
-  &:after {
-    clear: both;
-  }
-}
-
-// Admin & authority admin nav is different, so tweaking is needed.
-.admin, .authority-admin {
-  .nav-notification {
-    margin: {
-      top: 106px; // same as _.base.scss - body.admin
-      bottom: $notification-bottom + 12px;
+  @media (min-width: 640px) {
+    #header-apps-dropdown > &__menu {
+      left: 0;
+      right: auto;
     }
   }
 
-  .breadcrumb {
-    background-color: #4F4F4F;
-    .container {margin-top: 0;}
-    a.selected {color: #000}
+  &__menu-heading {
+    padding: 12px 16px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--menu-stroke);
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
-  h2 {margin-top: $marginM}
-}
+  &__menu-subtitle {
+    margin-top: 2px;
+    color: #3b3d3f;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
 
-/* Louhi and Facta themes */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #82c1c9;
+    outline-offset: 2px;
+  }
 
-.louhi,
-.facta {
-  // Both use default Lupapiste styles.
+  &__menu :focus-visible {
+    outline-color: #473d7c;
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 639px) {
+    &__trigger {
+      gap: 4px;
+      padding-inline: 8px;
+    }
+
+    // Leave room for both app controls and the brand at the narrowest widths.
+    &__user-name {
+      max-width: clamp(0px, calc(100vw - 290px), 96px);
+    }
+
+    &__dropdown {
+      position: static;
+    }
+
+    &__menu {
+      top: calc(100% - 5px);
+      right: 12px;
+      min-width: 180px;
+    }
+  }
 }
