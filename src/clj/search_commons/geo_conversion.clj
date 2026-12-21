@@ -11,6 +11,7 @@
 (defn convert [^CoordinateReferenceSystem source-CRS ^CoordinateReferenceSystem to-CRS coord-array]
   (let [math-transform (CRS/findMathTransform source-CRS to-CRS true)
         direct-pos     (->> coord-array
+                            (map (comp double bigdec))
                             ^doubles (into-array Double/TYPE)
                             GeneralPosition.)
         result-point   (.transform math-transform direct-pos nil)]

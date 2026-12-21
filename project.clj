@@ -1,4 +1,4 @@
-(defproject lupapiste/document-search-commons "3.1.0"
+(defproject lupapiste/document-search-commons "3.1.1"
   :description "Common document search related code shared between lupadoku and onkalo applications"
   :url "https://www.lupapiste.fi"
   :license {:name         "European Union Public License"
